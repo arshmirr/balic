@@ -24,13 +24,12 @@ if uploaded is not None:
     df = df_up.T
     pd.to_datetime(df.index, errors='raise', dayfirst=True)
 
-    returns = df.pct_change().dropna()
-    correlation = returns.corr()
+    correlation = df.corr()
 
     st.subheader("Returns - Standardized Prices")
-    st.dataframe(returns, height = 300)
+    st.dataframe(df, height = 300)
 
-    ticker = st.selectbox("Pick a Stock", options=returns.columns.tolist())
+    ticker = st.selectbox("Pick a Stock", options=df.columns.tolist())
     s = correlation[ticker].drop(ticker)
     top20 = s.nlargest(20).reset_index().rename(columns={"index":"Stocks", ticker:"Corelation"})
     bot20 = s.nsmallest(20).reset_index().rename(columns={"index":"Stocks", ticker:"Correlation"})
